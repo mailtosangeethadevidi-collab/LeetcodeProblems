@@ -1,7 +1,7 @@
 import java.util.Stack;
 class Solution {
     public boolean backspaceCompare(String s, String t) {
-        System.out.println(check(s)+"--"+check(t));
+        // System.out.println(check(s)+"--"+check(t));
      return check(s).equals(check(t));
     }
     public static String check(String str){
