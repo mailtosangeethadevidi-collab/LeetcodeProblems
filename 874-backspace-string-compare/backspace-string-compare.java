@@ -1,36 +1,43 @@
 import java.util.Stack;
 class Solution {
     public boolean backspaceCompare(String s, String t) {
-        Stack <Character> st= new Stack<>();
-        for(int i=0;i<s.length();i++){
-            char ch = s.charAt(i);
-            if(ch!='#')
-            st.push(ch);
-            else{
-                if(!st.isEmpty())
-                st.pop();
+        System.out.println(check(s)+"--"+check(t));
+     return check(s).equals(check(t));
+    }
+    public static String check(String str){
+    StringBuilder sb = new StringBuilder();
+     int end=str.length()-1;
+     int count=0;
+     while(end>=0){
+        char ch = str.charAt(end);
+        if(ch=='#'){
+          count++;
+            end--;
+        }
+        else if(count==0){
+          sb.append(ch);
+            end--;
+        }
+        else if(count>0){
+            while(count>0&&end>=0){
+                if(str.charAt(end)!='#')
+                {
+                    count--;
+                    
+                }
+                else{
+                    count++;
+                    
+                }
+                end--;
             }
         }
-      StringBuilder sb1 = new StringBuilder();
-       while(!st.isEmpty()){
-           sb1.append(st.pop());
-       }
-        st.clear();
-        for(int i=0;i<t.length();i++){
-            char ch = t.charAt(i);
-            if(ch!='#')
-            st.push(ch);
-            else{
-                if(!st.isEmpty())
-                st.pop();
-            }
-        }
-        StringBuilder sb2 = new StringBuilder();
-       while(!st.isEmpty()){
-           sb2.append(st.pop());
-       }
-       
         
-        return (sb1.toString()).equals(sb2.toString());  
+          
+      
+     
+     }
+     return sb.reverse().toString();      
+      
     }
 }
