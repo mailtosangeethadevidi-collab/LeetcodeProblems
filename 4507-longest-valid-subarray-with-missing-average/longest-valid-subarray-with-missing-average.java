@@ -1,8 +1,6 @@
 class Solution {
     public int longestValidSubarray(int[] nums) {
-        ArrayList<Long> prefix=new ArrayList<>();
         
- 
         
         int max=0;
         for(int i=0;i<nums.length;i++){
@@ -10,6 +8,7 @@ class Solution {
            HashMap<Long,Integer> map = new HashMap<>();
             for(int j=i;j<nums.length;j++){
                  sum+=nums[j];
+                
                 map.put((long)nums[j],1);
               
                
